@@ -176,6 +176,15 @@ function ColumnConfigBody({
       setShowValidation(true)
       return
     }
+    // Mirror the server's column-name rule, so a name like "First name" gets an
+    // explanation instead of a silent 400.
+    if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(trimmedName)) {
+      const suggestion = trimmedName.replace(/[^A-Za-z0-9_]+/g, '_').replace(/^([0-9])/, '_$1')
+      setNameError(
+        `Use only letters, numbers and underscores, starting with a letter or underscore (for example "${suggestion}").`
+      )
+      return
+    }
 
     const optionsIssue = validateOptions()
     if (optionsIssue) {
@@ -245,6 +254,7 @@ function ColumnConfigBody({
       if (isValidationError(err)) {
         const nameIssue =
           findValidationIssue(err, ['updates', 'name']) ??
+          findValidationIssue(err, ['column', 'name']) ??
           findValidationIssue(err, ['name']) ??
           findValidationIssue(err, ['columnName'])
         if (nameIssue) {
