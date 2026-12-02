@@ -206,7 +206,10 @@ const nextConfig: NextConfig = {
       ...(env.NEXT_PUBLIC_APP_URL
         ? (() => {
             try {
-              return [new URL(env.NEXT_PUBLIC_APP_URL).host]
+              // Next matches dev origins by hostname, so `host` alone (which carries the
+              // port, e.g. mbai.local:3400) never matches a self-hosted app on a port.
+              const url = new URL(env.NEXT_PUBLIC_APP_URL)
+              return [url.host, url.hostname]
             } catch {
               return []
             }
