@@ -761,7 +761,7 @@ export const Sidebar = memo(function Sidebar({
       [
         {
           id: 'home',
-          label: chatEnabled ? 'New chat' : 'New workflow',
+          label: chatEnabled ? 'New chat' : 'New rule for Ben',
           icon: chatEnabled ? Home : Plus,
           href: chatEnabled ? `/workspace/${workspaceId}/home` : undefined,
           onClick: chatEnabled ? undefined : createWorkflow,
@@ -1275,7 +1275,7 @@ export const Sidebar = memo(function Sidebar({
   )
 
   const workflowsPrimaryAction = {
-    label: 'New workflow',
+    label: 'New rule for Ben',
     onSelect: handleCreateWorkflow,
   }
 
@@ -1763,7 +1763,7 @@ export const Sidebar = memo(function Sidebar({
                               <Tooltip.Trigger asChild>
                                 <Button
                                   aria-label={
-                                    isCreatingWorkflow ? 'Creating workflow...' : 'New workflow'
+                                    isCreatingWorkflow ? 'Creating workflow...' : 'New rule for Ben'
                                   }
                                   variant='quiet'
                                   size='icon'
@@ -1778,7 +1778,7 @@ export const Sidebar = memo(function Sidebar({
                                   <p>Creating workflow...</p>
                                 ) : (
                                   <Tooltip.Shortcut keys={isMac ? '⌘⇧P' : 'Ctrl+Shift+P'}>
-                                    New workflow
+                                    New rule for Ben
                                   </Tooltip.Shortcut>
                                 )}
                               </Tooltip.Content>
