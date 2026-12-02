@@ -10,6 +10,7 @@ import { IntegrationTabsHeader } from '@/app/workspace/[workspaceId]/components/
 import { SkillTile } from '@/app/workspace/[workspaceId]/components/skill-tile'
 import { ShowcaseWithExplore } from '@/app/workspace/[workspaceId]/integrations/components/showcase-with-explore'
 import { SettingsEmptyState } from '@/app/workspace/[workspaceId]/settings/components/settings-empty-state'
+import { BenSkillsSection } from '@/app/workspace/[workspaceId]/skills/components/ben-skills-section'
 import {
   RESOURCE_LIST_GRID,
   SettingsResourceRow,
@@ -101,6 +102,7 @@ export function Skills() {
           </div>
 
           <div className='flex flex-col gap-7'>
+            {!searchTerm.trim() && <BenSkillsSection workspaceId={workspaceId} existing={skills} />}
             {error ? (
               <SettingsEmptyState variant='inline'>
                 {getErrorMessage(error, 'Failed to load skills')}

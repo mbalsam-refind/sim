@@ -23,6 +23,7 @@ import {
 } from '@/lib/integrations'
 import { isIntegrationPermitted } from '@/lib/integrations/access'
 import { IntegrationTabsHeader } from '@/app/workspace/[workspaceId]/components/integration-tabs-header'
+import { BenSection } from '@/app/workspace/[workspaceId]/integrations/components/ben-section'
 import { IntegrationSection } from '@/app/workspace/[workspaceId]/integrations/components/integration-section'
 import { IntegrationTile } from '@/app/workspace/[workspaceId]/integrations/components/integrations-showcase'
 import { ShowcaseWithExplore } from '@/app/workspace/[workspaceId]/integrations/components/showcase-with-explore'
@@ -472,6 +473,8 @@ function IntegrationsContent() {
                 onRetry={() => void refetchAvailability()}
               />
             )}
+
+            {isAllCategorySelected && !urlSearchTerm.trim() && <BenSection workspaceId={workspaceId} />}
 
             {filteredCategorySections.map((section) => (
               <IntegrationSection key={section.label} label={formatIntegrationType(section.label)}>
